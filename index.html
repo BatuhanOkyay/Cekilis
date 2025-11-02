@@ -1,0 +1,71 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Canlı Çekiliş</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Canvas confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="bg-animated"></div>
+
+  <main class="panel glass">
+    <header class="hero">
+      <div class="logo">
+        <div class="logo-icon">🎲</div>
+        <div class="logo-text">
+          <h1>Canlı Çekiliş</h1>
+          <div class="subtitle">Heyecanlı, yayın dostu çekiliş ekranı</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-area">
+      <div class="mode-switch" role="tablist">
+        <button id="tab-excel" class="tab active" role="tab" aria-controls="excel-tab">Excel</button>
+        <button id="tab-manual" class="tab" role="tab" aria-controls="manual-tab">Manuel</button>
+      </div>
+
+      <div id="excel-tab" class="tab-panel">
+        <label class="field-label">Excel yükle (Numara | İsim)</label>
+        <input id="excelFile" type="file" accept=".xlsx,.xls" />
+        <div id="excelPreview" class="preview" aria-live="polite"></div>
+      </div>
+
+      <div id="manual-tab" class="tab-panel hidden">
+        <label class="field-label">Manuel ekle</label>
+        <div class="manual-row">
+          <input id="manualInput" type="text" placeholder="Ad Soyad / Kullanıcı" />
+          <button id="addNameBtn" class="small">Ekle</button>
+        </div>
+        <div id="manualPreview" class="preview" aria-live="polite"></div>
+      </div>
+
+      <div class="control-row" style="margin-top:12px">
+        <input id="winnerCount" type="number" min="1" placeholder="Kaç kazanan?" />
+        <button id="drawButton" class="primary">Çekilişi Başlat</button>
+        <button id="fullscreenBtn" class="ghost">Tam Ekran</button>
+      </div>
+
+      <div class="control-row">
+        <button id="clearButton" class="ghost">Temizle</button>
+        <button id="downloadBtn" class="download" disabled>Excell İndir</button>
+      </div>
+
+      <div class="hint">Canlı yayında kullanmak için tam ekran'a geçin. Kazananları indirmek için xlsx kullanın.</div>
+    </section>
+
+    <section id="result" class="result-section" aria-live="polite"></section>
+
+    <footer class="panel-footer">© Canlı Çekiliş • Hazır: <span id="status">Beklemede</span></footer>
+  </main>
+
+  <!-- XLSX kütüphanesi CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+  <div class="signature-watermark">batuhan_okyay tarafından yapılmıştır</div>
+</body>
+</html>
